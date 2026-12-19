@@ -575,6 +575,9 @@ a {
   padding: 6px 9px;
   border-radius: 3px;
 }
+.tag-list.skills-section {
+  margin: 0.9375rem 0;
+}
 .project-link {
   display: inline-block;
   margin-top: 18px;
@@ -1389,4 +1392,18 @@ a {
   .project-carousel .carousel-dot.is-active {
     width: 16px;
   }
+}
+
+.project-detail-block {
+  margin-top: 40px;
+  max-width: 74ch;
+}
+.project-detail-block h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.project-detail-block p {
+  margin: 0;
+  line-height: 1.75;
 }
