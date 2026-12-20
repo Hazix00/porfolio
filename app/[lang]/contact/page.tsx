@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
 import { dictionaries, type Lang } from "@/content/dictionaries";
 import CopyEmail from "@/components/CopyEmail";
 import PageFade from "@/components/PageFade";
 
 type Dict = Record<string, string>;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const dict = dictionaries[lang as Lang];
+  return {
+    title: dict["nav.contact"],
+    description: dict["hero.intro"],
+    alternates: { canonical: `/${lang}/contact` },
+  };
+}
 
 export default async function ContactPage({
   params,

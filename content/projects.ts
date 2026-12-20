@@ -24,11 +24,11 @@ export interface ProjectMeta {
 }
 
 export const projectOrder: ProjectSlug[] = [
-  "keeze",
   "lizee",
+  "keeze",
+  "dmp",
   "devis-home",
   "kyc",
-  "dmp",
   "metagis",
 ];
 

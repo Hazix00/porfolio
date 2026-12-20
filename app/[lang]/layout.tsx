@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,6 +10,34 @@ const langs = ["en", "fr"] as const;
 
 export function generateStaticParams() {
   return langs.map((lang) => ({ lang }));
+}
+
+const titles: Record<Lang, string> = {
+  en: "Hamza Taoussi — Senior Full-Stack Developer",
+  fr: "Hamza Taoussi — Développeur Full-Stack Senior",
+};
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const dict = dictionaries[lang as Lang];
+  const title = titles[lang as Lang] ?? titles.en;
+  return {
+    title,
+    description: dict["hero.intro"],
+    alternates: { canonical: `/${lang}` },
+    openGraph: {
+      type: "website",
+      siteName: "Hamza Taoussi",
+      title,
+      description: dict["hero.intro"],
+      url: `https://hamza.taoussi.qd.je/${lang}`,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: title }],
+    },
+  };
 }
 
 export default async function LangLayout({

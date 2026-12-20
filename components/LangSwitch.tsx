@@ -14,8 +14,6 @@ export default function LangSwitch({ lang, dict }: { lang: Lang; dict: Dict }) {
   const rest = path.startsWith(`/${lang}`) ? path.slice(3) : path;
   const target = `/${other}${rest}`;
 
-  console.log(lang, path, target);
-
   return (
     <Link
       className="language-toggle"

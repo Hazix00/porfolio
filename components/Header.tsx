@@ -30,7 +30,7 @@ export default function Header({
       <div className="header-actions">
         <LangSwitch lang={lang} dict={dict} />
         <ThemeToggle dict={dict} />
-        <Link className="header-contact" href={`/${lang}/contact`}>
+        <Link className="header-contact" href={`/${lang}#contact`}>
           {dict["nav.contact"]} <span>↗</span>
         </Link>
         <MobileMenu lang={lang} dict={dict} />

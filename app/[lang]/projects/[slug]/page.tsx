@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { dictionaries, type Lang } from "@/content/dictionaries";
 import { projects, type ProjectSlug } from "@/content/projects";
@@ -11,6 +12,28 @@ type Dict = Record<string, string>;
 
 export function generateStaticParams() {
   return (Object.keys(projects) as ProjectSlug[]).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const project = projects[slug as ProjectSlug];
+  if (!project) return {};
+  const dict = dictionaries[lang as Lang];
+  const description = dict[`projects.${project.dictKey}.desc`];
+  return {
+    title: project.title,
+    description,
+    alternates: { canonical: `/${lang}/projects/${slug}` },
+    openGraph: {
+      title: project.title,
+      description,
+      images: [{ url: project.visual, width: 1200, height: 630 }],
+    },
+  };
 }
 
 export default async function ProjectPage({
