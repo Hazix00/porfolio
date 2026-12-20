@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Bilingual (EN/FR) static portfolio for Hamza Taoussi — Senior Full-Stack Developer. Deployed to GitHub Pages from repo `Hazix00/porfolio` (note the repo-name typo; live URL is `hazix00.github.io/porfolio/`). Migrated Dec 2026 from a single-file vanilla HTML/CSS/JS site to Next.js 15 App Router with static export.
+Bilingual (EN/FR) static portfolio for Hamza Taoussi — Senior Full-Stack Developer. Deployed to GitHub Pages from repo `Hazix00/porfolio` (note the repo-name typo; canonical URL is custom domain `https://hamza.taoussi.qd.je`). Migrated Dec 2026 from a single-file vanilla HTML/CSS/JS site to Next.js 15 App Router with static export.
 
 ## Commands
 
@@ -30,9 +30,9 @@ Bilingual (EN/FR) static portfolio for Hamza Taoussi — Senior Full-Stack Devel
 - Don't invent metrics, outcomes, or ownership beyond what the knowledge-base MD records; it has explicit attribution notes (e.g. the Abba Technology project recovery was a team effort; the audit/history mechanism was learned from an earlier engineer and extended, not designed from scratch).
 - Assignment periods marked `*` on project cards are approximate.
 
-## basePath caveat
+## basePath
 
-`next.config.mjs` currently has `basePath: ""` (set by the repo owner). At `hazix00.github.io/porfolio/` this 404s all assets (`/_next/...` resolves at domain root); it needs `basePath: "/porfolio"` unless the site moves to a custom domain or a root-served repo. Confirm with the owner before changing deployment assumptions.
+`next.config.mjs` has `basePath: ""` — correct for the custom domain `hamza.taoussi.qd.je` (site at domain root, live since 2026-12-20). The old `hazix00.github.io/porfolio/` URL serves the same build but has no basePath, so deep links there 404; an inline script in `app/layout.tsx` redirects any `hazix00.github.io` visitor to the custom domain root (owner chose root redirect, not path-preserving). If the site ever moves back to a subpath, basePath must match the subpath.
 
 ## graphify
 
